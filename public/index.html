@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>CampusDesk - Student Management</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="CampusDesk home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>Campus<span class="brand-light">Desk</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="topbar-note"><span class="status-dot"></span> Student records, made simple</div>
+          <button id="admin-login-button" class="admin-login-shortcut" type="button" aria-label="Admin login" title="Admin login">
+            <span aria-hidden="true">A</span>
+            <small aria-hidden="true">LOGIN</small>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="auth-view" class="auth-layout">
+          <div class="intro-panel">
+            <p class="eyebrow">STUDENT MANAGEMENT</p>
+            <h1>A clearer view of every student's journey.</h1>
+            <p class="intro-copy">Keep student details organized, find records quickly, and make everyday administration feel effortless.</p>
+            <div class="intro-foot">
+              <span class="intro-icon" aria-hidden="true">✦</span>
+              <span>One calm place for your campus records.</span>
+            </div>
+            <div class="decor decor-one"></div>
+            <div class="decor decor-two"></div>
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-card-heading">
+              <p id="auth-eyebrow" class="eyebrow">WELCOME</p>
+              <h2 id="auth-title">Sign in to your workspace</h2>
+              <p id="auth-subtitle">Enter your account details to continue.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account options">
+              <button id="login-tab" class="auth-tab is-active" type="button" role="tab" aria-selected="true">Sign in</button>
+              <button id="register-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+            </div>
+
+            <form id="login-form" class="form-stack">
+              <label class="field">
+                <span>Email address</span>
+                <input name="email" type="email" autocomplete="username" placeholder="you@school.edu" required>
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              </label>
+              <p id="login-error" class="form-error" role="alert"></p>
+              <button class="button button-primary button-wide" type="submit">
+                <span>Sign in</span><span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <form id="register-form" class="form-stack is-hidden">
+              <label class="field">
+                <span>Email address</span>
+                <input name="email" type="email" autocomplete="username" placeholder="you@school.edu" required>
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+              </label>
+              <label class="field">
+                <span>Account role</span>
+                <select name="role">
+                  <option value="student">Student</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <small>Admin accounts can add, edit, and remove student records.</small>
+              </label>
+              <p id="register-error" class="form-error" role="alert"></p>
+              <button class="button button-primary button-wide" type="submit">
+                <span>Create account</span><span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <p class="auth-footnote">Your session stays in this browser tab.</p>
+          </div>
+        </section>
+
+        <section id="dashboard-view" class="dashboard is-hidden">
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow">YOUR WORKSPACE</p>
+              <h1>Student directory</h1>
+              <p class="dashboard-subtitle">Browse and manage the people behind your campus.</p>
+            </div>
+            <div class="account-area">
+              <div class="account-avatar" id="account-avatar">S</div>
+              <div class="account-copy">
+                <strong id="account-email"></strong>
+                <span id="account-role"></span>
+              </div>
+              <button id="logout-button" class="button button-quiet" type="button">Sign out</button>
+            </div>
+          </div>
+
+          <div class="summary-row">
+            <article class="summary-card summary-primary">
+              <span class="summary-icon" aria-hidden="true">↗</span>
+              <div>
+                <span class="summary-label">Matching students</span>
+                <strong id="student-count">—</strong>
+              </div>
+            </article>
+            <article class="summary-card">
+              <span class="summary-icon summary-icon-soft" aria-hidden="true">⌕</span>
+              <div>
+                <span class="summary-label">Quick tip</span>
+                <strong class="summary-tip">Use filters to narrow your list</strong>
+              </div>
+            </article>
+            <div class="summary-action">
+              <button id="add-student-button" class="button button-primary is-hidden" type="button">
+                <span aria-hidden="true">＋</span> Add student
+              </button>
+            </div>
+          </div>
+
+          <section class="directory-card" aria-labelledby="directory-title">
+            <div class="directory-heading">
+              <div>
+                <h2 id="directory-title">All students</h2>
+                <p>Search by location, department, marks, or age.</p>
+              </div>
+              <button id="refresh-button" class="button button-outline" type="button">
+                <span aria-hidden="true">↻</span> Refresh
+              </button>
+            </div>
+
+            <form id="filter-form" class="filter-grid">
+              <label class="field field-compact">
+                <span>City</span>
+                <input name="city" type="search" placeholder="Any city">
+              </label>
+              <label class="field field-compact">
+                <span>Department</span>
+                <input name="department" type="search" placeholder="Any department">
+              </label>
+              <label class="field field-compact">
+                <span>Marks above</span>
+                <input name="minMarks" type="number" min="0" max="100" step="any" placeholder="0">
+              </label>
+              <label class="field field-compact">
+                <span>Age range</span>
+                <div class="age-range">
+                  <input name="minAge" type="number" min="1" placeholder="Min" aria-label="Minimum age">
+                  <span aria-hidden="true">–</span>
+                  <input name="maxAge" type="number" min="1" placeholder="Max" aria-label="Maximum age">
+                </div>
+              </label>
+              <label class="field field-compact">
+                <span>Sort by</span>
+                <select name="sort">
+                  <option value="createdAt">Recently added</option>
+                  <option value="marks">Marks</option>
+                </select>
+              </label>
+              <label class="field field-compact">
+                <span>Order</span>
+                <select name="order">
+                  <option value="desc">Descending</option>
+                  <option value="asc">Ascending</option>
+                </select>
+              </label>
+              <div class="filter-actions">
+                <button class="button button-primary" type="submit">Apply filters</button>
+                <button id="clear-filters-button" class="button button-quiet" type="button">Clear</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">City</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Marks</th>
+                    <th id="actions-heading" class="actions-heading is-hidden" scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="student-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="list-status" class="list-status" aria-live="polite"></span>
+              <div class="pagination">
+                <button id="previous-page" class="button button-page" type="button" aria-label="Previous page">←</button>
+                <span id="page-label">Page 1 of 1</span>
+                <button id="next-page" class="button button-page" type="button" aria-label="Next page">→</button>
+              </div>
+            </div>
+          </section>
+          <footer class="dashboard-footer">CampusDesk <span>·</span> Student management made simple</footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="student-dialog" class="student-dialog">
+      <form id="student-form" class="dialog-card">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">STUDENT RECORD</p>
+            <h2 id="dialog-title">Add a student</h2>
+          </div>
+          <button id="close-dialog-button" class="icon-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="dialog-fields">
+          <label class="field">
+            <span>Full name</span>
+            <input name="name" type="text" maxlength="120" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" required>
+          </label>
+          <div class="dialog-two-col">
+            <label class="field">
+              <span>Age</span>
+              <input name="age" type="number" min="1" step="1" required>
+            </label>
+            <label class="field">
+              <span>Marks</span>
+              <input name="marks" type="number" min="0" max="100" step="any" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>City</span>
+            <input name="city" type="text" maxlength="100" required>
+          </label>
+          <label class="field">
+            <span>Department</span>
+            <input name="department" type="text" maxlength="100" required>
+          </label>
+        </div>
+        <p id="student-form-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancel-dialog-button" class="button button-quiet" type="button">Cancel</button>
+          <button id="save-student-button" class="button button-primary" type="submit">Save student</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
