@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sms-student-management
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run deploy
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_ADMIN_REGISTRATION
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: MONGODB_URI
+        sync: false
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

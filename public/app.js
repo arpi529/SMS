@@ -402,6 +402,14 @@ studentForm.addEventListener('submit', async (event) => {
 });
 
 async function start() {
+  try {
+    const config = await api('/api/config');
+    const roleField = registerForm.elements.namedItem('role').closest('.field');
+    roleField.classList.toggle('is-hidden', !config.allowAdminRegistration);
+  } catch (error) {
+    showToast(error.message, true);
+  }
+
   readSession();
   if (!state.token || !state.user) {
     showAuthView();

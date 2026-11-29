@@ -5,10 +5,15 @@ const User = require('../models/User');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { sendSuccess } = require('../utils/response');
+const canRegisterAdmin = require('../utils/registrationPolicy');
 
 const register = asyncHandler(async (req, res) => {
   const { email, password, role = 'student' } = matchedData(req);
   const normalizedEmail = email.toLowerCase();
+
+  if (role === 'admin' && !canRegisterAdmin()) {
+    throw new AppError(403, 'Admin accounts must be provisioned by an administrator');
+  }
 
   if (await User.exists({ email: normalizedEmail })) {
     throw new AppError(409, 'Email already exists');
